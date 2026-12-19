@@ -2,18 +2,65 @@ name: Love Reminder
 
 on:
   schedule:
+    # 08:00 Москва = 05:00 UTC — Доброе утро
+    - cron: '0 5 * * *'
+    # 11:00 Москва = 08:00 UTC — Комплимент
     - cron: '0 8 * * *'
-    - cron: '30 12 * * *'
-    - cron: '0 17 * * *'
-    - cron: '30 21 * * *'
+    # 14:00 Москва = 11:00 UTC — Поддержка
+    - cron: '0 11 * * *'
+    # 16:30 Москва = 13:30 UTC — Скучаю
+    - cron: '30 13 * * *'
+    # 19:00 Москва = 16:00 UTC — Я рядом
+    - cron: '0 16 * * *'
+    # 21:30 Москва = 18:30 UTC — Ты справишься
+    - cron: '30 18 * * *'
+    # 00:00 Москва (следующий день) = 21:00 UTC — Сладких снов
+    - cron: '0 21 * * *'
   workflow_dispatch:
 
 jobs:
   send:
     runs-on: ubuntu-latest
     steps:
-      - name: Send Telegram message
+      - name: Morning
+        if: github.event.schedule == '0 5 * * *'
         run: |
           curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
             -d chat_id="${{ secrets.CHAT_ID }}" \
-            -d text="Я тебя люблю ❤️ Ты у меня самая лучшая. У тебя всё получится!"
+            -d text="Доброе утро, моя хорошая ☀️ Ты у меня самая лучшая. Пусть день будет добрым."
+      - name: Compliment
+        if: github.event.schedule == '0 8 * * *'
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.CHAT_ID }}" \
+            -d text="Я тебя люблю ❤️ Ты у меня самая лучшая, помни это."
+      - name: Support
+        if: github.event.schedule == '0 11 * * *'
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.CHAT_ID }}" \
+            -d text="Ты со всем справишься. Я в тебя верю 💪"
+      - name: MissYou
+        if: github.event.schedule == '30 13 * * *'
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.CHAT_ID }}" \
+            -d text="Я по тебе скучаю... 💕 Ты не одна."
+      - name: AlwaysNear
+        if: github.event.schedule == '0 16 * * *'
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.CHAT_ID }}" \
+            -d text="Я всегда буду рядом. Даже если не физически — я с тобой."
+      - name: Proud
+        if: github.event.schedule == '30 18 * * *'
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.CHAT_ID }}" \
+            -d text="Ты справляешься лучше, чем тебе кажется. Я горжусь тобой ❤️"
+      - name: SweetDreams
+        if: github.event.schedule == '0 21 * * *'
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.CHAT_ID }}" \
+            -d text="Сладких снов 🌙 Отдохни, ты заслуживаешь заботы и тепла."
