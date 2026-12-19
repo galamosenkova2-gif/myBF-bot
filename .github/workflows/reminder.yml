@@ -1,0 +1,19 @@
+name: Love Reminder
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+    - cron: '30 12 * * *'
+    - cron: '0 17 * * *'
+    - cron: '30 21 * * *'
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Telegram message
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.CHAT_ID }}" \
+            -d text="Я тебя люблю ❤️ Ты у меня самая лучшая. У тебя всё получится!"
