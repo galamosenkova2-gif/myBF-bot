@@ -36,6 +36,8 @@ on:
     - cron: '0 20 * * *'
     # 00:00 МСК = 21:00 UTC — Сладких снов
     - cron: '0 21 * * *'
+    # 02:00 МСК = 23:00 UTC — Приснюсь тебе
+    - cron: '0 23 * * *'
   workflow_dispatch:
 
 jobs:
@@ -144,3 +146,9 @@ jobs:
           curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
             -d chat_id="${{ secrets.CHAT_ID }}" \
             -d text="Сладких снов 🌙 Отдохни, ты заслуживаешь заботы и тепла"
+      - name: Dream
+        if: github.event.schedule == '0 23 * * *'
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.CHAT_ID }}" \
+            -d text="Я приснюсь тебе, чтобы мы могли побыть вместе 🙄💕"
